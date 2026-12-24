@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<p><a href="/admin">لوحة الأدمن</a></p><section><form method="post">
+<input name="username" placeholder="المستخدم (اتركه فارغاً لإنشاء كود)"><input name="amount" type="number" placeholder="النقاط (سالب للخصم)" required><button>تنفيذ</button></form></section>
+<section><table>{% for n,u in users.items() %}<tr><td>{{ n }}</td><td>{{ u.points or 0 }} نقطة</td></tr>{% endfor %}</table></section>
+<section><h3>أكواد لم تُستخدم</h3>{% for c,v in codes.items() %}<div dir="ltr">{{ c }} = {{ v }}</div>{% endfor %}</section>{% endblock %}

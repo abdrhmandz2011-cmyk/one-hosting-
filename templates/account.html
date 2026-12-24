@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block body %}<p>أهلاً {{ name }} · <a href="/projects">مشاريعي</a> · <a href="/logout">خروج</a></p>
+<div class="row"><section>رصيدك<div class="big">{{ u.points or 0 }} نقطة</div></section>
+<section>الوقت المتبقي<div class="big">{% if active %}{{ left[0] }} يوم و{{ left[1] }} ساعة{% else %}لا يوجد اشتراك{% endif %}</div>الباقة: {{ plan }}</section></div>
+<h2>اشترِ أو جدّد</h2><div class="row">{% for key,p in plans.items() %}<section><h3>{{ p[0] }}</h3><p>حتى {{ p[1] }} مشاريع</p>
+<form method="post"><input type="hidden" name="action" value="buy"><input type="hidden" name="plan" value="{{ key }}">
+<select name="days" aria-label="المدة">{% for d in days %}<option value="{{ d }}">{{ d }} يوم: {{ price(key,d) }} نقطة</option>{% endfor %}</select><button>شراء</button></form></section>{% endfor %}</div>
+<section><form method="post"><input type="hidden" name="action" value="redeem"><input name="code" placeholder="كود الشحن" required><button>شحن النقاط</button></form></section>
+<section><form method="post"><input type="hidden" name="action" value="password"><input type="password" name="current" placeholder="كلمة المرور الحالية" required><input type="password" name="new" placeholder="الجديدة" required><button>تغيير كلمة المرور</button></form></section>
+<section><h3>آخر العمليات</h3>{% for h in u.history or [] %}<div>{{ h }}</div>{% else %}لا توجد عمليات بعد.{% endfor %}</section>{% endblock %}

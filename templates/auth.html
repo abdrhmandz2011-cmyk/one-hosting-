@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}<section><h2>{{ 'إنشاء حساب' if mode=='register' else 'تسجيل الدخول' }}</h2>
+<form method="post"><input name="username" placeholder="اسم المستخدم" autocomplete="username" required>
+<input name="password" type="password" placeholder="كلمة المرور" required>
+{% if mode=='register' %}<input name="confirm" type="password" placeholder="أعد كلمة المرور" required>{% endif %}
+<button>{{ 'إنشاء الحساب' if mode=='register' else 'دخول' }}</button></form>
+{% if mode=='register' %}<a href="/login">لديك حساب؟ سجّل الدخول</a>{% else %}<a href="/register">إنشاء حساب جديد</a>{% endif %}</section>{% endblock %}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Team Hosting</title><style>
+body{margin:0;background:#0a0c12;color:#e5e7eb;font-family:system-ui,Tahoma,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}
+section{background:#0b1115;border:1px solid #10b98140;border-radius:16px;padding:18px;margin:14px 0;overflow-x:auto}
+input,select,button{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #1f2937;background:#111827;color:#fff;font:inherit}
+button{background:linear-gradient(90deg,#10b981,#a3e635);color:#04130c;font-weight:700;border:0;cursor:pointer}
+a{color:#34d399}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.big{font-size:2rem;color:#34d399}table{width:100%}td{padding:5px}
+</style></head><body><main><h1>ªGE <span style="color:#34d399">تيم</span></h1>
+{% if error or msg %}<section role="alert">{{ error or msg }}</section>{% endif %}{% block body %}{% endblock %}</main></body></html>
